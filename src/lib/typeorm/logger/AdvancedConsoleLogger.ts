@@ -38,7 +38,13 @@ export class AdvancedConsoleLogger implements Logger {
         // Replace with your actual custom D1 driver detection.
 
         if (DISPLAY_RAW_SQL_COMMANDS) {
-          const sql = interpolateSqliteQuery(query, parameters);
+          const queryForLogging = query
+          .split(/\r?\n/)
+          .map(line => line.trim())
+          .filter(Boolean)
+          .join(' ');
+
+          const sql = interpolateSqliteQuery(queryForLogging, parameters);
 
           PlatformTools.logInfo(CoreModels.queryExtract, sql);
           return;
